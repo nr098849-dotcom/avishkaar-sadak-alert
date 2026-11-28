@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sadak Alert – Real-time road alerts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Sadak Alert</h1>
+  <p class="lead">When rain, an accident or roadwork changes a road suddenly, commuters report it from their phones, neighbours confirm it, and everyone gets a better route. No sensors or cameras needed.</p>
+  <div class="bar">
+    <button class="primary" id="rain">Simulate heavy rain</button>
+    <button id="reset">Reset map</button>
+  </div>
+  <div class="app">
+    <section class="card" aria-label="Road map">
+      <h2>Live road map</h2>
+      <p class="note" style="margin:4px 0 8px">Schematic map of central Dehradun. Tap any road to select it, then report what you see.</p>
+      <svg id="map" viewBox="0 0 600 380" role="img" aria-label="Road network with incidents"></svg>
+      <div class="legend">
+        <span><i style="background:var(--water)"></i>Waterlogging</span>
+        <span><i style="background:var(--crash)"></i>Accident</span>
+        <span><i style="background:var(--block)"></i>Road blocked</span>
+        <span><i style="background:var(--work)"></i>Construction</span>
+        <span><i style="background:var(--accent)"></i>Best route</span>
+      </div>
+    </section>
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t1" aria-selected="true">Commuter</button>
+        <button role="tab" id="t2" aria-selected="false">Traffic authority</button>
+      </div>
+      <div id="p1">
+        <div id="alerts"></div>
+        <label for="from">From</label><select id="from"></select>
+        <label for="to">To</label><select id="to"></select>
+        <div class="res" id="route" aria-live="polite"></div>
+        <h2 style="margin-top:18px">Report a problem</h2>
+        <p class="note" id="sel" aria-live="polite">No road selected. Tap a road on the map.</p>
+        <div class="types" id="types"></div>
+        <button id="clear" style="width:100%">Road is clear now</button>
+        <p class="note">A report counts as verified once 3 people confirm it.</p>
+      </div>
+      <div id="p2" hidden>
+        <div class="stats" id="stats"></div>
+        <div id="list"></div>
+      </div>
+    </section>
+  </div>
+  <section class="how">
+    <div class="card"><h2>Phones are the sensors</h2><p>Commuters already carry GPS and a browser. Reports cost nothing to collect.</p></div>
+    <div class="card"><h2>Neighbours verify</h2><p>Confirmations from nearby riders filter out false reports before authorities act.</p></div>
+    <div class="card"><h2>Routes update instantly</h2><p>Each report changes the cost of that road, so the best route is recalculated for everyone.</p></div>
+  </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
